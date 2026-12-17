@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bhai-ai-backend"
+version = "0.1.0"
+description = "BhaiAI Desktop — local-first AI voice agent backend (Phase 1: foundation)"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.5",
+    "sqlalchemy[asyncio]>=2.0",
+    "aiosqlite>=0.20",
+    "httpx>=0.27",
+    "psutil>=6.0",
+    "python-multipart>=0.0.12",
+    # Phase 2-4: local voice models
+    "faster-whisper>=1.0",
+    "piper-tts>=1.2",
+    "onnxruntime>=1.17",
+    "numpy>=1.26",
+    # Phase 3: OS keyring secret storage
+    "keyring>=25.0",
+    "secretstorage>=3.3",
+    # Phase 5-6: screen capture + X11 + OCR
+    "mss>=10.0",
+    "python-xlib>=0.33",
+    "rapidocr-onnxruntime>=1.4",
+    "Pillow>=10.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.3", "pytest-asyncio>=0.24"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.uvicorn]
+host = "127.0.0.1"
+port = 8765
